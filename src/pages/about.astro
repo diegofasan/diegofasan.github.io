@@ -4,55 +4,132 @@ import Layout from "../layouts/Layout.astro";
 import { aboutPageContent } from "../config";
 import ResumeItem from "../components/ResumeItem.astro";
 import SocialLinkBox from "../components/SocialLinkBox.astro";
-import {marked} from "marked"
+import { marked } from "marked";
 
-const pageDescription = marked.parse(aboutPageContent.about.description)
-const workDescription = marked.parse(aboutPageContent.work.description)
-const connectDescription = marked.parse(aboutPageContent.connect.description)
+const pageDescription = marked.parse(aboutPageContent.about.description);
+const workDescription = marked.parse(aboutPageContent.work.description);
+const educationDescription = aboutPageContent.education?.description
+  ? marked.parse(aboutPageContent.education.description)
+  : null;
+const connectDescription = marked.parse(aboutPageContent.connect.description);
 ---
 
 <Layout seo={aboutPageContent.seo}>
   <section class="mt-10 max-w-2xl mx-auto px-6">
     <h1 class="font-bold text-3xl mb-1">About</h1>
-    <p class="opacity-60 mb-10">{aboutPageContent.subtitle}</p>
-    <div class="mb-14">
+    <p class="opacity-60 mb-8">{aboutPageContent.subtitle}</p>
+    <div class="leading-relaxed opacity-90">
       <Fragment set:html={pageDescription} />
     </div>
-    <div class="flex flex-col min-[410px]:flex-row">
-      <Image
-        src={aboutPageContent.about.image_l.url}
-        alt={aboutPageContent.about.image_l.alt}
-        width={350}
-        height={250}
-        class="w-[350px] h-[250px] object-cover rounded-xl -rotate-6"
-      />
-      <Image
-        src={aboutPageContent.about.image_r.url}
-        alt={aboutPageContent.about.image_r.alt}
-        width={150}
-        height={250}
-        class="w-[150px] h-[250px] object-cover rounded-xl rotate-6 mx-auto sm:ml-auto"
-      />
-    </div>
+    {
+      aboutPageContent.about.image_l && aboutPageContent.about.image_r && (
+        <div class="flex flex-col min-[410px]:flex-row mt-12">
+          <Image
+            src={aboutPageContent.about.image_l.url}
+            alt={aboutPageContent.about.image_l.alt}
+            width={350}
+            height={250}
+            class="w-[350px] h-[250px] object-cover rounded-xl -rotate-6"
+          />
+          <Image
+            src={aboutPageContent.about.image_r.url}
+            alt={aboutPageContent.about.image_r.alt}
+            width={150}
+            height={250}
+            class="w-[150px] h-[250px] object-cover rounded-xl rotate-6 mx-auto sm:ml-auto"
+          />
+        </div>
+      )
+    }
   </section>
-  <section class="my-20 mt-32 max-w-2xl mx-auto px-6 sm:flex sm:gap-16">
-    <h2 class="mb-8 sm:mb-0 opacity-60">Work</h2>
-    <div>
-      <div class="mb-6">
+
+  <section class="my-16 max-w-2xl mx-auto px-6 sm:flex sm:gap-12">
+    <h2 class="mb-6 sm:mb-0 sm:w-28 shrink-0 opacity-60">Experience</h2>
+    <div class="flex-1 min-w-0">
+      <div class="mb-4 text-sm opacity-80">
         <Fragment set:html={workDescription} />
       </div>
-      <div class="grid grid-cols-1 group">
+      <div class="divide-y divide-white/10 group">
         {aboutPageContent.work.items.map((item) => <ResumeItem {...item} />)}
       </div>
     </div>
   </section>
-  <section class="mt-32 max-w-2xl mx-auto px-6 sm:flex sm:gap-16">
-    <h2 class="mb-8 sm:mb-0 opacity-60">Connect</h2>
-    <div>
-      <div class="mb-6">
+
+  {
+    aboutPageContent.education && aboutPageContent.education.items.length > 0 && (
+      <section class="my-16 max-w-2xl mx-auto px-6 sm:flex sm:gap-12">
+        <h2 class="mb-6 sm:mb-0 sm:w-28 shrink-0 opacity-60">Education</h2>
+        <div class="flex-1 min-w-0">
+          {educationDescription && (
+            <div class="mb-4 text-sm opacity-80">
+              <Fragment set:html={educationDescription} />
+            </div>
+          )}
+          <div class="divide-y divide-white/10 group">
+            {aboutPageContent.education.items.map((item) => (
+              <ResumeItem {...item} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    aboutPageContent.skills && aboutPageContent.skills.length > 0 && (
+      <section class="my-16 max-w-2xl mx-auto px-6 sm:flex sm:gap-12">
+        <h2 class="mb-6 sm:mb-0 sm:w-28 shrink-0 opacity-60">Core Stack</h2>
+        <div class="flex-1 min-w-0 space-y-5">
+          {aboutPageContent.skills.map((group) => (
+            <div>
+              <h3 class="text-sm font-medium mb-2">{group.category}</h3>
+              <div class="flex flex-wrap gap-1.5">
+                {group.items.map((skill) => (
+                  <span class="text-xs px-2.5 py-1 rounded-md border border-white/15 bg-white/5 opacity-85">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    aboutPageContent.certifications &&
+      aboutPageContent.certifications.length > 0 && (
+        <section class="my-16 max-w-2xl mx-auto px-6 sm:flex sm:gap-12">
+          <h2 class="mb-6 sm:mb-0 sm:w-28 shrink-0 opacity-60">
+            Certifications
+          </h2>
+          <div class="flex-1 min-w-0 divide-y divide-white/10">
+            {aboutPageContent.certifications.map((cert) => (
+              <div class="py-3 flex items-baseline justify-between gap-4">
+                <div>
+                  <h3 class="font-medium text-sm">{cert.name}</h3>
+                  <p class="text-xs opacity-60">{cert.issuer}</p>
+                </div>
+                {cert.date && (
+                  <p class="text-xs opacity-50 shrink-0 tabular-nums">
+                    {cert.date}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+  }
+
+  <section class="my-16 max-w-2xl mx-auto px-6 sm:flex sm:gap-12">
+    <h2 class="mb-6 sm:mb-0 sm:w-28 shrink-0 opacity-60">Connect</h2>
+    <div class="flex-1 min-w-0">
+      <div class="mb-6 text-sm opacity-80">
         <Fragment set:html={connectDescription} />
       </div>
-      <div class="grid grid-cols-2 gap-2 group">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 group">
         {
           aboutPageContent.connect.links.map((item) => (
             <SocialLinkBox {...item} />

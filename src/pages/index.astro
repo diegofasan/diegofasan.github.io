@@ -1,18 +1,11 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import { homePageContent, identity } from "../config";
+import { homePageContent, identity, projectsPageContent } from "../config";
 import SocialLink from "../components/SocialLink.astro";
 import Link from "../components/Link.astro";
-import { getCollection } from "astro:content";
 
-const posts = await getCollection("posts");
-posts.sort((a, b) => {
-  const dateA = new Date(a.data.pubDate).getTime();
-  const dateB = new Date(b.data.pubDate).getTime();
-  return dateB - dateA;
-});
-posts.splice(2)
+const selectedProjects = projectsPageContent.projects.slice(0, 3);
 ---
 
 <Layout seo={homePageContent.seo}>
@@ -25,7 +18,7 @@ posts.splice(2)
         alt={identity.name}
         width={100}
         height={100}
-        class="rounded-full"
+        class="rounded-full w-[100px] h-[100px] object-cover"
       />
       <div class="group flex flex-col justify-center gap-2 w-fit">
         {
@@ -40,10 +33,10 @@ posts.splice(2)
         }
       </div>
     </div>
-    <p class="max-w-md mb-8">
+    <p class="max-w-xl mb-8 leading-relaxed opacity-85">
       {homePageContent.description}
     </p>
-    <div class="flex items-center gap-4 group w-fit">
+    <div class="flex items-center gap-6 group w-fit">
       {
         homePageContent.links.map((link) => (
           <Link text={link.title} href={link.url} external={link.external} />
@@ -51,39 +44,39 @@ posts.splice(2)
       }
     </div>
   </section>
+
   <section class="mt-20 max-w-2xl mx-auto px-6">
-    <h2 class="mb-8">Latest Posts</h2>
-    <div class="grid grid-cols-1 gap-10 sm:gap-6 mb-10">
+    <div class="flex items-baseline justify-between mb-6">
+      <h2 class="opacity-60">Selected Work</h2>
+      <a
+        href="/projects"
+        class="text-sm underline underline-offset-4 opacity-60 hover:opacity-100 transition-opacity"
+      >
+        All projects
+      </a>
+    </div>
+    <div class="divide-y divide-white/10 group">
       {
-        posts.map((post) => (
+        selectedProjects.map((project) => (
           <a
-            href={`/blog/${post.id}`}
-            class=" sm:flex sm:flex-row-reverse sm:justify-between sm:gap-6 post"
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-5 block group-hover:opacity-60 hover:!opacity-100 transition-opacity"
           >
-            <Image
-              src={post.data.image.url}
-              alt={post.data.image.url}
-              width={100}
-              height={100}
-              class={"rounded-lg w-[100px] h-[100px] object-cover"}
-            />
-            <div class="mt-4 sm:my-auto">
-              <p class="opacity-60 mb-2">
-                {post.data.pubDate.toLocaleDateString()}
-              </p>
-              <h3 class="font-medium hover-underline">{post.data.title}</h3>
-              <p class="text-sm opacity-60 mt-2 mb-3">{post.data.description}</p>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <h3 class="font-medium">{project.title}</h3>
+              {project.status && (
+                <span class="text-xs px-2 py-0.5 rounded-full border border-white/20 bg-white/5 opacity-80">
+                  {project.status}
+                </span>
+              )}
+              <span class="text-sm opacity-50 tabular-nums">· {project.year}</span>
             </div>
+            <p class="text-sm opacity-70 leading-relaxed">{project.description}</p>
           </a>
         ))
       }
-    </div>
-    <div class="text-center">
-      <a
-        href="/blog"
-        class="underline underline-offset-4 opacity-60 hover:opacity-100 transition-opacity"
-        >View all</a
-      >
     </div>
   </section>
 </Layout>

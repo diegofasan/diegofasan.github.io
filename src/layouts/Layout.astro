@@ -119,13 +119,27 @@ const { seo } = Astro.props;
           </div>
         </nav>
         <div>
-          <a
-            href=`mailto:${identity.email}`
-            class="block p-2 opacity-60 hover:opacity-100 transition-opacity"
-            aria-label="Email"
-          >
-            <Icon name="mdi:email" width={20} height={20} />
-          </a>
+          {
+            identity.email ? (
+              <a
+                href={`mailto:${identity.email}`}
+                class="block p-2 opacity-60 hover:opacity-100 transition-opacity"
+                aria-label="Email"
+              >
+                <Icon name="mdi:email" width={20} height={20} />
+              </a>
+            ) : (
+              <a
+                href="https://github.com/diegofasan"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block p-2 opacity-60 hover:opacity-100 transition-opacity"
+                aria-label="GitHub"
+              >
+                <Icon name="mdi:github" width={20} height={20} />
+              </a>
+            )
+          }
         </div>
       </div>
     </header>

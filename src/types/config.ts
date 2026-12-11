@@ -39,10 +39,23 @@ export type ResumeItem = {
   title: string;
   company: {
     name: string;
-    image: string;
+    image?: string;
     url: string;
   };
   date: string;
+  details?: string;
+};
+
+export type SkillGroup = {
+  category: string;
+  items: string[];
+};
+
+export type CertificationItem = {
+  name: string;
+  issuer: string;
+  date?: string;
+  url?: string;
 };
 
 export type AboutPageContent = {
@@ -50,11 +63,11 @@ export type AboutPageContent = {
   subtitle: string;
   about: {
     description: string;
-    image_l: {
+    image_l?: {
       url: string;
       alt: string;
     };
-    image_r: {
+    image_r?: {
       url: string;
       alt: string;
     };
@@ -63,17 +76,27 @@ export type AboutPageContent = {
     description: string;
     items: ResumeItem[];
   };
+  education?: {
+    description?: string;
+    items: ResumeItem[];
+  };
+  skills?: SkillGroup[];
+  certifications?: CertificationItem[];
   connect: {
     description: string;
     links: SocialLink[];
   };
 };
 
+export type ProjectStatus = "In Progress" | "Planned" | "Shipped";
+
 export type Project = {
   title: string;
   description: string;
-  image: string;
+  image?: string;
   year: string;
+  status?: ProjectStatus | string;
+  tags?: string[];
   url: string;
 };
 
